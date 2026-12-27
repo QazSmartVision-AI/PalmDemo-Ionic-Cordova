@@ -1,0 +1,68 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+@import "@ionic/angular/css/palettes/dark.system.css";
+
+/*
+ * Live camera: the native preview is behind the WebView, so every layer from <html> down to
+ * <ion-content> must be transparent. The camera pages set `camera-active` on <body>.
+ */
+body.camera-active { background: transparent !important; --ion-background-color: transparent; }
+body.camera-active ion-app,
+body.camera-active ion-router-outlet,
+body.camera-active .ion-page,
+body.camera-active ion-content { --background: transparent; --ion-background-color: transparent; background: transparent !important; }
+
+.card { background: var(--ion-item-background, #fff); border-radius: 14px; padding: 16px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+.center { text-align: center; }
+.mute { color: var(--ion-color-medium); }
+.waiting { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 32px; text-align: center; }
+
+/* Camera screen */
+.camera { position: absolute; inset: 0; color: #fff; }
+.camera .scrim { position: absolute; left: 0; right: 0; top: 0; height: calc(env(safe-area-inset-top) + 84px); background: rgba(0,0,0,.45); }
+.camera .top { position: absolute; left: 12px; right: 12px; top: calc(env(safe-area-inset-top) + 8px); display: flex; align-items: center; }
+.camera .top b { flex: 1; text-align: center; font-size: 18px; }
+.camera .timing { position: absolute; left: 0; right: 0; top: calc(env(safe-area-inset-top) + 60px); text-align: center; font-size: 12px; opacity: .7; }
+.camera .glass { width: 44px; height: 44px; border-radius: 22px; background: rgba(0,0,0,.4); border: none; color: #fff; font-size: 22px; display: flex; align-items: center; justify-content: center; }
+.camera .guide { position: absolute; border: 2px dashed rgba(255,255,255,.7); border-radius: 24px; box-sizing: border-box; }
+.camera .box { position: absolute; border: 3px solid; border-radius: 12px; box-sizing: border-box; }
+.camera .box span { position: absolute; left: 0; top: -32px; padding: 4px 10px; border-radius: 100px; font-weight: 600; white-space: nowrap; }
+.camera .bottom { position: absolute; left: 12px; right: 12px; bottom: calc(env(safe-area-inset-bottom) + 12px); text-align: center; }
+.camera .hint { display: inline-block; background: rgba(0,0,0,.55); border-radius: 100px; padding: 8px 16px; font-size: 15px; }
+.sheet { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 24px; background: #fff; color: #000; overflow: auto; }
+@media (prefers-color-scheme: dark) { .sheet { background: #121212; color: #fff; } }
+.sheet.dim { background: rgba(0,0,0,.5); }

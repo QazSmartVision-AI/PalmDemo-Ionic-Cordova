@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="ai.qazsmartvision.palmdemo" version="1.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
+    <name>Palm Demo</name>
+    <description>QazSmartVision Palm SDK demo (Ionic + Cordova).</description>
+    <author href="https://qazsmartvision.com">QazSmartVision.AI</author>
+    <content src="index.html" />
+    <access origin="*" />
+    <preference name="Orientation" value="portrait" />
+    <preference name="deployment-target" value="16.0" />
+    <preference name="ScrollEnabled" value="false" />
+    <preference name="GradlePluginKotlinEnabled" value="true" />
+    <preference name="AndroidXEnabled" value="true" />
+    <preference name="android-minSdkVersion" value="24" />
+    <preference name="BackupWebStorage" value="none" />
+    <icon src="resources/icon.png" />
+</widget>

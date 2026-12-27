@@ -1,0 +1,10 @@
+{
+  "name": "cordova-plugin-qsvpalm",
+  "version": "1.0.0",
+  "description": "QazSmartVision Palm SDK for Cordova / Ionic: on-device palm detection and recognition, with a live camera.",
+  "cordova": { "id": "cordova-plugin-qsvpalm", "platforms": ["android", "ios"] },
+  "keywords": ["ecosystem:cordova", "cordova-android", "cordova-ios", "palm recognition"],
+  "author": "QazSmartVision.AI",
+  "license": "SEE LICENSE IN LICENSE",
+  "types": "./types/index.d.ts"
+}

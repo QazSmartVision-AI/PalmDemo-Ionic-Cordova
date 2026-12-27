@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0" id="cordova-plugin-qsvpalm" version="1.0.0">
+  <name>QsvPalm</name>
+  <description>QazSmartVision Palm SDK for Cordova / Ionic.</description>
+  <license>Proprietary</license>
+
+  <js-module src="www/qsvpalm.js" name="qsvpalm">
+    <clobbers target="qsvpalm" />
+  </js-module>
+
+  <platform name="android">
+    <config-file target="res/xml/config.xml" parent="/*">
+      <feature name="Qsvpalm">
+        <param name="android-package" value="ai.qazsmartvision.qsvpalm.QsvpalmPlugin" />
+      </feature>
+    </config-file>
+    <config-file target="AndroidManifest.xml" parent="/*">
+      <uses-permission android:name="android.permission.CAMERA" />
+      <uses-feature android:name="android.hardware.camera" android:required="false" />
+    </config-file>
+    <resource-file src="src/android/qsvpalm.aar" target="libs/qsvpalm.aar" />
+    <framework src="src/android/qsvpalm.gradle" custom="true" type="gradleReference" />
+    <source-file src="src/android/ai/qazsmartvision/qsvpalm/QsvpalmPlugin.kt" target-dir="app/src/main/java/ai/qazsmartvision/qsvpalm" />
+    <source-file src="src/android/ai/qazsmartvision/qsvpalm/PalmEngine.kt" target-dir="app/src/main/java/ai/qazsmartvision/qsvpalm" />
+    <source-file src="src/android/ai/qazsmartvision/qsvpalm/CameraController.kt" target-dir="app/src/main/java/ai/qazsmartvision/qsvpalm" />
+  </platform>
+
+  <platform name="ios">
+    <config-file target="config.xml" parent="/*">
+      <feature name="Qsvpalm">
+        <param name="ios-package" value="QsvpalmPlugin" />
+      </feature>
+    </config-file>
+    <config-file target="*-Info.plist" parent="NSCameraUsageDescription">
+      <string>This app uses the camera to detect and recognize palms.</string>
+    </config-file>
+    <config-file target="*-Info.plist" parent="NSPhotoLibraryUsageDescription">
+      <string>This app uses your photo library to choose photos for enrolling and identifying palms.</string>
+    </config-file>
+    <source-file src="src/ios/QsvpalmPlugin.swift" />
+    <source-file src="src/ios/QsvpalmBackend.swift" />
+    <source-file src="src/ios/QsvpalmCameraController.swift" />
+    <framework src="src/ios/Frameworks/QSVPalm.xcframework" custom="true" embed="true" />
+  </platform>
+</plugin>

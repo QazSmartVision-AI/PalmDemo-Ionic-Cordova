@@ -1,0 +1,7 @@
+{
+  "name": "palm_demo",
+  "integrations": {
+    "cordova": {}
+  },
+  "type": "angular"
+}
